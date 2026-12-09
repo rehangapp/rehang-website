@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rehang: your rotating closet</title>
+<meta name="description" content="Rehang tracks what you actually wear, shows you what you don't, and helps you donate, sell or pass it on.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--denim:#1D3B63;--denim2:#2C5487;--tag:#F2C230;--fresh:#4F8FD6;--cool:#E0A91F;--stale:#E2553F;--ink:#13202F;--muted:#5B6878}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 Archivo,system-ui,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--denim2)}
+.hero{background:var(--denim);color:#fff;padding:56px max(6vw,20px) 64px}
+.wrap{max-width:880px;margin:0 auto}
+h1{font-size:clamp(44px,9vw,76px);line-height:1;margin:0;font-weight:800;letter-spacing:-.02em}
+.tag{font-size:clamp(20px,3vw,26px);color:#C9D7EA;margin:10px 0 0}
+.rail{position:relative;height:120px;margin:40px 0 28px}
+.rod{position:absolute;left:0;right:0;top:12px;height:7px;border-radius:4px;background:#AEBCCC}
+.hangers{position:absolute;inset:0 8px;display:flex;justify-content:space-between}
+.hg{display:flex;flex-direction:column;align-items:center;width:5%}
+.hg i{width:9px;height:15px;margin-top:5px;border:2px solid #AEBCCC;border-bottom:0;border-radius:7px 7px 0 0}
+.hg b{display:block;width:100%;border-radius:4px 4px 7px 7px}
+.soon{display:inline-block;background:var(--tag);color:#1a1a1a;font-weight:700;border-radius:12px;padding:12px 20px}
+section{padding:48px max(6vw,20px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.grid h3{margin:0 0 6px;font-size:20px}
+.grid p{margin:0;color:var(--muted)}
+footer{border-top:1px solid #E3E8EE;padding:28px max(6vw,20px);color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+ <h1>Rehang</h1>
+ <p class="tag">Your rotating closet.</p>
+ <div class="rail" aria-hidden="true"><div class="rod"></div><div class="hangers" id="h"></div></div>
+ <span class="soon">Coming soon to iPhone</span>
+</div></header>
+<section><div class="wrap grid">
+ <div><h3>Know what you wear</h3><p>Snap your clothes once. Tap "Wore it" when you put something on. Rehang keeps track.</p></div>
+ <div><h3>See what you don't</h3><p>Anything untouched for months floats to the top of your Cycle Out list, so the dead weight is easy to spot.</p></div>
+ <div><h3>Pass it on</h3><p>Donate, sell or hand it to a friend, and keep a dated record of everything that left your closet.</p></div>
+</div></section>
+<footer><div class="wrap">
+ Rehang is a product of Rolling Vans LLC, California.<br>
+ Contact: <a href="mailto:chris@rehang.app">chris@rehang.app</a> · <a href="privacy.html">Privacy policy</a><br>
+ &copy; 2026 Rolling Vans LLC. All rights reserved.
+</div></footer>
+<script>
+{const h=[.2,.45,.3,.9,.6,.15,.75,.35,1,.5,.25,.8,.4,.65,.1,.55],c=v=>v>=.75?'var(--stale)':v>=.45?'var(--cool)':'var(--fresh)';
+document.getElementById('h').innerHTML=h.map(v=>`<div class="hg"><i></i><b style="height:${30+v*60}px;background:${c(v)}"></b></div>`).join('')}
+</script>
+</body>
+</html>
