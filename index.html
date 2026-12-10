@@ -3,53 +3,196 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rehang: your rotating closet</title>
-<meta name="description" content="Rehang tracks what you actually wear, shows you what you don't, and helps you donate, sell or pass it on.">
+<title>Rehang™ · your rotating closet</title>
+<meta name="description" content="Rehang tracks what you actually wear, picks today's outfit, and helps you store, swap, donate or sell the rest. Join the early-access list.">
+<meta property="og:title" content="Rehang™ · your rotating closet">
+<meta property="og:description" content="Love it, wear it, or let it go. Join the early-access list for Rehang.">
+<meta property="og:image" content="https://rehang.app/img/board.webp">
+<meta name="theme-color" content="#13254A">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--denim:#1D3B63;--denim2:#2C5487;--tag:#F2C230;--fresh:#4F8FD6;--cool:#E0A91F;--stale:#E2553F;--ink:#13202F;--muted:#5B6878}
+:root{--navy:#13254A;--coral:#FF7A59;--bone:#F4F1EC;--sky:#7FB3F5;--lav:#B9A6F0;--rose:#F28AAE;--ink:#13202F;--muted:#5B6878;--wash:#F7F8FD}
 *{box-sizing:border-box}
-body{margin:0;font:17px/1.6 Archivo,system-ui,sans-serif;color:var(--ink);background:#fff}
-a{color:var(--denim2)}
-.hero{background:var(--denim);color:#fff;padding:56px max(6vw,20px) 64px}
-.wrap{max-width:880px;margin:0 auto}
-h1{font-size:clamp(44px,9vw,76px);line-height:1;margin:0;font-weight:800;letter-spacing:-.02em}
-.tag{font-size:clamp(20px,3vw,26px);color:#C9D7EA;margin:10px 0 0}
-.rail{position:relative;height:120px;margin:40px 0 28px}
-.rod{position:absolute;left:0;right:0;top:12px;height:7px;border-radius:4px;background:#AEBCCC}
-.hangers{position:absolute;inset:0 8px;display:flex;justify-content:space-between}
-.hg{display:flex;flex-direction:column;align-items:center;width:5%}
-.hg i{width:9px;height:15px;margin-top:5px;border:2px solid #AEBCCC;border-bottom:0;border-radius:7px 7px 0 0}
-.hg b{display:block;width:100%;border-radius:4px 4px 7px 7px}
-.soon{display:inline-block;background:var(--tag);color:#1a1a1a;font-weight:700;border-radius:12px;padding:12px 20px}
-section{padding:48px max(6vw,20px)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
-.grid h3{margin:0 0 6px;font-size:20px}
-.grid p{margin:0;color:var(--muted)}
-footer{border-top:1px solid #E3E8EE;padding:28px max(6vw,20px);color:var(--muted);font-size:15px}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 Archivo,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--wash)}
+a{color:#2F4F8A}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,20px)}
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;padding:28px 0 0}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 10%,rgba(185,166,240,.5),transparent 45%),radial-gradient(circle at 5% 90%,rgba(127,179,245,.35),transparent 45%),radial-gradient(circle at 60% 110%,rgba(242,138,174,.35),transparent 40%)}
+.nav{position:relative;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:26px;letter-spacing:-.02em}
+.logo sup{font-size:11px;font-weight:500}
+.navcta{color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:9px 16px;border:1px solid rgba(255,255,255,.35);border-radius:999px}
+.herogrid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;padding-top:48px}
+h1{font-size:clamp(42px,7vw,72px);line-height:1.02;margin:0;font-weight:800;letter-spacing:-.03em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--sky),var(--lav),var(--rose));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:clamp(18px,2.2vw,21px);color:#D3DBEA;margin:18px 0 26px;max-width:34em}
+.phone{justify-self:center;width:min(330px,80vw);border-radius:38px 38px 0 0;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35);border:8px solid #0B1730;border-bottom:0;background:#0B1730}
+.phone img{display:block;width:100%}
+/* waitlist form */
+form.wl{display:flex;gap:8px;flex-wrap:wrap;max-width:520px}
+.wl input[type=email]{flex:1 1 240px;min-height:54px;border-radius:14px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;padding:0 16px;font:inherit}
+.wl input::placeholder{color:#C9D2E3}
+.wl button{min-height:54px;padding:0 22px;border:0;border-radius:14px;background:var(--coral);color:#fff;font:800 17px Archivo,system-ui;cursor:pointer}
+.wl button:disabled{opacity:.6}
+.hp{position:absolute;left:-9999px}
+.msg{min-height:24px;margin:10px 0 0;font-size:15px;color:#D3DBEA}
+.small{font-size:13px;color:#AEB9CF;margin-top:6px}
+/* sections */
+section{padding:72px 0}
+h2{font-size:clamp(30px,4.4vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 12px}
+.sub{color:var(--muted);font-size:19px;margin:0 0 36px;max-width:36em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:rgba(255,255,255,.85);border:1px solid #fff;border-radius:22px;padding:22px;box-shadow:0 8px 24px rgba(110,98,200,.10)}
+.chip{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#8EC5FF,#B9A6F0 55%,#F28AAE);margin-bottom:14px}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0;color:var(--muted);font-size:16px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.board{width:min(380px,100%);justify-self:center;filter:drop-shadow(0 20px 40px rgba(63,52,112,.18))}
+.ticks{list-style:none;padding:0;margin:0}
+.ticks li{padding:8px 0 8px 34px;position:relative}
+.ticks li:before{content:"";position:absolute;left:0;top:13px;width:20px;height:20px;border-radius:7px;background:linear-gradient(135deg,var(--sky),var(--lav),var(--rose))}
+.for{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.for div{background:#fff;border-radius:18px;padding:18px;border:1px solid #ECEAF7}
+.for b{display:block;font-size:17px;margin-bottom:4px}
+.for span{color:var(--muted);font-size:15px}
+.final{background:var(--navy);color:#fff;border-radius:28px;padding:44px max(4vw,22px);position:relative;overflow:hidden}
+.final:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 0%,rgba(185,166,240,.45),transparent 50%),radial-gradient(circle at 0% 100%,rgba(242,138,174,.3),transparent 50%)}
+.final>*{position:relative}
+.final h2{color:#fff}
+footer{padding:36px 0 48px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (max-width:820px){
+  .herogrid,.split{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+  .for{grid-template-columns:1fr 1fr}
+  .phone{width:min(300px,78vw)}
+}
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap">
- <h1>Rehang</h1>
- <p class="tag">Your rotating closet.</p>
- <div class="rail" aria-hidden="true"><div class="rod"></div><div class="hangers" id="h"></div></div>
- <span class="soon">Coming soon to iPhone</span>
-</div></header>
-<section><div class="wrap grid">
- <div><h3>Know what you wear</h3><p>Snap your clothes once. Tap "Wore it" when you put something on. Rehang keeps track.</p></div>
- <div><h3>See what you don't</h3><p>Anything untouched for months floats to the top of your Cycle Out list, so the dead weight is easy to spot.</p></div>
- <div><h3>Pass it on</h3><p>Donate, sell or hand it to a friend, and keep a dated record of everything that left your closet.</p></div>
-</div></section>
-<footer><div class="wrap">
- Rehang is a product of Rolling Vans LLC, California.<br>
- Contact: <a href="mailto:chris@rehang.app">chris@rehang.app</a> · <a href="privacy.html">Privacy policy</a><br>
- &copy; 2026 Rolling Vans LLC. All rights reserved.
-</div></footer>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="logo" href="#"><svg width="40" height="40" viewBox="14 14 92 92" aria-hidden="true"><path d="M98 60 A38 38 0 1 1 80 27.5" stroke="#FF7A59" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M68 20 L82 27 L77 41" stroke="#FF7A59" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 47 a5.5 5.5 0 1 1 5.5 5.5 v3.5 L39 73 H82 L60.5 56" stroke="#F4F1EC" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Rehang<sup>™</sup></a>
+      <a class="navcta" href="#join">Get early access</a>
+    </nav>
+    <div class="herogrid">
+      <div style="padding-bottom:56px">
+        <h1>Love it, wear it,<br>or <em>let it go.</em></h1>
+        <p class="lede">Rehang is your rotating closet. It tracks what you actually wear, picks today's outfit for the weather and your plans, and helps you store, swap, donate or sell the rest.</p>
+        <form class="wl" id="join" novalidate>
+          <input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button type="submit">Join the waitlist</button>
+        </form>
+        <p class="msg" role="status" aria-live="polite"></p>
+        <p class="small">iPhone first, Android soon. One email when it's ready. No spam.</p>
+      </div>
+      <div class="phone"><img src="img/home.webp" alt="Rehang home screen: a clothes rail, today's weather and plans, and cards for Today's pick, Snap my outfit, Add to my closet and Clean out my closet." width="390" height="780"></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>Most of us wear 20% of our closet.</h2>
+    <p class="sub">Rehang shows you the other 80%, and helps you do something about it.</p>
+    <div class="cards">
+      <div class="card"><div class="chip"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8 H7.5 L9 5.5 H15 L16.5 8 H20.5 V19 H3.5 Z"/><circle cx="12" cy="13.2" r="3.6"/></svg></div><h3>Snap, and it's cataloged</h3><p>Take a photo and AI names it, reads the brand and size from the tag, and files it.</p></div>
+      <div class="card"><div class="chip"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 L4 6 L5.5 9.5 L7.5 8.6 V21 H16.5 V8.6 L18.5 9.5 L20 6 L16 3 C15 4.6 13.7 5.3 12 5.3 C10.3 5.3 9 4.6 8 3 Z"/></svg></div><h3>Today's pick</h3><p>An outfit styled for the weather, your calendar and what you love, and it learns your taste over time.</p></div>
+      <div class="card"><div class="chip"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3 L10.5 12"/><path d="M7 12 H14.5 L16.5 20 H5 Z"/><path d="M8.5 16 L8 20 M12 16 V20"/></svg></div><h3>Know what to let go</h3><p>Wear tracking and a 5-heart love rating show what's ready to donate, sell or pass on.</p></div>
+      <div class="card"><div class="chip"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.5" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 19 C3.5 15 6 13 8.5 13 C11 13 13.5 15 14 19"/><path d="M14.5 14 C17.5 13.2 20.5 14.8 21 18.5"/></svg></div><h3>Swap with your circle</h3><p>Share your give-away pile with friends and family. They ask, you choose who gets it.</p></div>
+      <div class="card"><div class="chip"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8 L12 4 L20.5 8 V17 L12 21 L3.5 17 Z"/><path d="M3.5 8 L12 12 L20.5 8 M12 12 V21"/></svg></div><h3>Storage with QR labels</h3><p>Pack off-season clothes into bins, print a QR label, and scan to see what's inside.</p></div>
+      <div class="card"><div class="chip"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8 H15.5 M8.5 12 H15.5 M8.5 16 H12.5"/></svg></div><h3>Donation records</h3><p>Every donation logged with condition and value, ready as a PDF at tax time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:12px">
+  <div class="wrap split">
+    <img class="board" src="img/board.webp" alt="An outfit board: a blue oxford shirt, tan jacket, dark jeans, leather bag and white sneakers laid out like a magazine flat-lay." width="354" height="460">
+    <div>
+      <h2>Your outfit, styled and shareable.</h2>
+      <p class="sub" style="margin-bottom:18px">Today's pick lays your real clothes out like a magazine flat-lay. Ask your circle "yes or no?" in one tap.</p>
+      <ul class="ticks">
+        <li>Styled for the weather and what's on your calendar</li>
+        <li>Remembers what you love and what you pass on</li>
+        <li>Snap a mirror pic and your wears log themselves</li>
+        <li>Try-on preview: see the outfit on you (beta)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:12px">
+  <div class="wrap">
+    <h2>Made for real life.</h2>
+    <p class="sub">Whatever is changing, your closet can keep up.</p>
+    <div class="for">
+      <div><b>📦 Moving</b><span>Pack, label and track every bin, and donate before the move.</span></div>
+      <div><b>🌷 Seasons</b><span>Rehang tells you what to pack away and what to bring back out.</span></div>
+      <div><b>🤰 Expecting</b><span>Pause your regular clothes and keep them safe for after baby.</span></div>
+      <div><b>♻️ Decluttering</b><span>Own less, wear more, and see exactly what you gave away.</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:12px">
+  <div class="wrap">
+    <div class="final">
+      <h2>Be first on the rail.</h2>
+      <p class="sub" style="color:#D3DBEA">Join the list to get Rehang before it hits the App Store.</p>
+      <form class="wl" id="join2" novalidate>
+        <input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit">Join the waitlist</button>
+      </form>
+      <p class="msg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Rolling Vans LLC · Rehang™</span>
+    <span><a href="privacy.html">Privacy</a> · <a href="mailto:chris@rehang.app">chris@rehang.app</a></span>
+  </div>
+</footer>
+
 <script>
-{const h=[.2,.45,.3,.9,.6,.15,.75,.35,1,.5,.25,.8,.4,.65,.1,.55],c=v=>v>=.75?'var(--stale)':v>=.45?'var(--cool)':'var(--fresh)';
-document.getElementById('h').innerHTML=h.map(v=>`<div class="hg"><i></i><b style="height:${30+v*60}px;background:${c(v)}"></b></div>`).join('')}
+// Waitlist: saves the email to Rehang's database (insert-only; nobody can read the list from the web).
+const SUPABASE_URL = 'https://rbhdcdkugeieqryufkou.supabase.co';
+const PUBLIC_KEY = 'sb_publishable_IwdtAcVuVlDH8O5xRzvJMA_hjOs-q18';
+const params = new URLSearchParams(location.search);
+const source = (params.get('ref') || params.get('utm_source') || document.referrer.replace(/^https?:\/\/([^/]+).*/, '$1') || 'direct').slice(0, 60);
+document.querySelectorAll('form.wl').forEach((form) => {
+  const msg = form.nextElementSibling;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = form.email.value.trim().toLowerCase();
+    if (form.website.value) return; // bot
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = 'Please enter a valid email.'; return; }
+    const btn = form.querySelector('button'); btn.disabled = true; msg.textContent = 'Saving…';
+    try {
+      const r = await fetch(`${SUPABASE_URL}/rest/v1/waitlist`, {
+        method: 'POST',
+        headers: { apikey: PUBLIC_KEY, Authorization: `Bearer ${PUBLIC_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ email, source }),
+      });
+      if (r.ok || r.status === 409) { msg.textContent = "You're on the list! We'll email you when Rehang is ready."; form.reset(); }
+      else { msg.textContent = 'Something went wrong. Please try again in a minute.'; }
+    } catch { msg.textContent = 'Something went wrong. Please check your connection.'; }
+    btn.disabled = false;
+  });
+});
 </script>
 </body>
 </html>
