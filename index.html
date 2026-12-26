@@ -23,7 +23,7 @@ body{margin:0;font:400 19px/1.55 Archivo,system-ui,-apple-system,sans-serif;colo
 img,video{display:block;max-width:100%;height:auto}
 .wrap{max-width:calc(var(--max) + 2*var(--pad));margin:0 auto;padding-inline:var(--pad)}
 h1,h2{font-weight:560;font-stretch:122%;letter-spacing:-.045em;margin:0;text-wrap:balance}
-h1{font-size:clamp(46px,7.1vw,104px);line-height:.94}
+h1{font-size:clamp(46px,min(6.4vw,11.5vh),88px);line-height:.94}
 h2{font-size:clamp(35px,4.8vw,68px);line-height:.99}
 h3,dt{font-size:23px;line-height:1.25;font-weight:600;letter-spacing:-.01em;margin:0}
 p,dd{margin:0}
@@ -37,11 +37,14 @@ a{color:inherit}
 .logo sup{font-size:11px;font-weight:500;letter-spacing:0}
 .navcta{color:#fff;font-weight:600;text-underline-offset:6px;text-decoration-thickness:1px}
 .herogrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;min-height:min(810px,calc(100vh - 98px))}
-.copy{padding:24px 0 96px;position:relative;z-index:5}
+.copy{padding:clamp(124px,18.5vh,176px) 0 56px;position:relative;z-index:5}
 .copy .lede{margin:30px 0 32px}
 /* her on the right, the app beside her */
 .her{position:absolute;right:0;top:0;bottom:0;width:46%;margin:0}
-.her img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.her img{width:100%;height:100%;object-fit:cover;object-position:50% 9%}
+.rail{position:absolute;left:0;top:104px;width:54%;border-top:7px solid #8FA3BE;padding:0 5% 0 max(var(--pad),calc((100vw - var(--max))/2));display:flex;justify-content:space-between;z-index:1}
+.rail img{height:clamp(104px,15.5vh,150px);width:auto;margin-top:-10px;transform-origin:50% 0}
+@media (prefers-reduced-motion:no-preference){.rail img{animation:hang 1.2s cubic-bezier(.3,.7,.3,1) both;animation-delay:calc(var(--i)*80ms)}@keyframes hang{0%{rotate:9deg;opacity:0}35%{rotate:-7deg;opacity:1}60%{rotate:4deg}80%{rotate:-2deg}100%{rotate:0deg;opacity:1}}}
 .ai{position:absolute;right:14px;bottom:10px;font-size:14px;line-height:1.3;color:var(--ink)}
 .stage{position:relative;align-self:stretch;min-height:700px}
 .phone{padding:8px;border-radius:56px;background:linear-gradient(140deg,#fff,#AFBFD3 30%,#F4F8FC 55%,#8FA3BE);box-shadow:0 50px 90px rgba(20,40,80,.32)}
@@ -95,7 +98,7 @@ video{width:100%;aspect-ratio:16/9;background:var(--sky);border-radius:36px}
 .trytext{padding-block:clamp(72px,8vw,120px)}
 .trytext .lede{margin-top:24px}.trytext .small{margin-top:28px}
 .model{position:relative;align-self:end;margin:0;height:min(760px,64vw);overflow:hidden}
-.model img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}
+.model img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 5%;opacity:0;transition:opacity .45s}
 .model img.on{opacity:1}
 .fits{display:grid;gap:18px}
 .fits button{padding:0;border:0;border-radius:24px;overflow:hidden;cursor:pointer;background:var(--sky);box-shadow:0 10px 26px rgba(20,40,80,.14)}
@@ -136,12 +139,12 @@ footer{font-size:16px;color:var(--soft);padding-block:32px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px}
 footer span:first-child{margin-right:auto}
 
-@media (max-width:1180px) and (min-width:901px){.phones .phone{width:230px;height:430px}.phones .phone:last-child{height:480px}.trygrid{grid-template-columns:minmax(0,1fr) minmax(0,420px) 112px}.stage .phone{width:200px;height:433px;left:6px}.copy{padding-right:26px}h1{font-size:clamp(46px,5.6vw,66px)}form.wl{max-width:430px}}
+@media (max-width:1180px) and (min-width:901px){.phones .phone{width:230px;height:430px}.phones .phone:last-child{height:480px}.trygrid{grid-template-columns:minmax(0,1fr) minmax(0,420px) 112px}.stage .phone{width:200px;height:433px;left:6px}.copy{padding-right:26px}h1{font-size:clamp(46px,5.6vw,62px)}form.wl{max-width:430px}}
 @media (max-width:900px){
   .herogrid,.findgrid,.snapgrid,.binhead,.life,.trygrid,.famgrid{grid-template-columns:minmax(0,1fr)}
   .herogrid{min-height:0}.navcta{color:var(--ink)}
-  .copy{padding:34px 0 20px}
-  .her{position:relative;width:auto;height:min(620px,140vw)}.her img{object-position:50% 30%}
+  .copy{padding:34px 0 20px}.rail{position:relative;top:0;width:auto;padding:0 var(--pad)}.rail img{height:clamp(70px,20.5vw,140px);margin-top:-8px}
+  .her{position:relative;width:auto;height:min(620px,140vw)}.her img{object-position:50% 9%}
   .stage{display:none}
   .trytext{padding-block:72px 0}.model{order:2;height:min(640px,132vw);margin-inline:calc(-1*var(--pad))}
   .fits{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;order:3;padding-bottom:64px}
@@ -171,6 +174,7 @@ footer span:first-child{margin-right:auto}
     <a class="logo" href="/"><svg width="44" height="44" viewBox="14 14 92 92" aria-hidden="true"><path d="M98 60 A38 38 0 1 1 80 27.5" stroke="#FF7A59" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M68 20 L82 27 L77 41" stroke="#FF7A59" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 47 a5.5 5.5 0 1 1 5.5 5.5 v3.5 L39 73 H82 L60.5 56" stroke="#0F1B38" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rehang<sup>™</sup></span></a>
     <a class="navcta" href="#join2">Join the waitlist</a>
   </div>
+  <div class="rail" aria-hidden="true"><img src="img/r-puffer.webp" alt="" style="--i:0"><img src="img/r-bomber.webp" alt="" style="--i:1"><img src="img/r-boxy.webp" alt="" style="--i:2"><img src="img/r-pearl.webp" alt="" style="--i:3"></div>
   <div class="wrap herogrid">
     <div class="copy">
       <h1>Love it, wear it, or let it go.</h1>
