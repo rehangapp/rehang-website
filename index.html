@@ -93,6 +93,13 @@ form.wl:focus-within{outline:3px solid #2C5C9E;outline-offset:2px}
 .binhead{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px 72px;align-items:end;margin-bottom:48px}
 video{width:100%;aspect-ratio:16/9;background:var(--sky);border-radius:36px}
 
+.move{background:radial-gradient(60% 80% at 84% 20%,#2D4C7C 0,transparent 70%),var(--ink);color:#fff;padding-block:clamp(80px,10vw,140px)}
+.move .lede{color:var(--pale)}
+.steps{list-style:none;counter-reset:s;margin:52px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,2.8vw,44px)}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:block;width:46px;height:46px;border-radius:50%;background:var(--coral);color:var(--ink);font-weight:700;font-size:21px;line-height:46px;text-align:center;margin-bottom:18px}
+.steps p{color:var(--pale);margin-top:6px}
+.move .fine{margin-top:44px;font-size:15px;color:var(--pale)}
 /* try it on */
 .try{background:linear-gradient(160deg,var(--pearl),var(--sky))}
 .trygrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px) 148px;gap:clamp(28px,4vw,60px);align-items:center}
@@ -155,12 +162,13 @@ footer span:first-child{margin-right:auto}
   .find h2{order:1}.find .lede{order:2;margin:20px 0 28px}.closet{order:3;border-radius:28px}.answer{order:4;margin:18px 0}.pieces{order:5}
   .snaptext{padding-block:80px 48px}.snapgrid{gap:0}
   .snap .phone{width:min(330px,84vw);height:500px;margin:0 auto;order:2}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 28px}
   .ways{grid-template-columns:minmax(0,1fr);gap:48px}.pic{height:240px}
   video{border-radius:22px}
 }
 @media (max-width:520px){
   body{font-size:18px}
-  .life dl{grid-template-columns:minmax(0,1fr);gap:26px}
+  .life dl,.steps{grid-template-columns:minmax(0,1fr);gap:26px}
   .wl input[type=email]{padding:0 8px 0 18px}.wl button{padding:0 20px;font-size:17px}
   .pieces{gap:9px}.pieces button{border-radius:20px;font-size:15px}.pieces img{height:76px}
   .tag{width:28px;height:28px;line-height:26px;font-size:14px}
@@ -187,6 +195,7 @@ footer span:first-child{margin-right:auto}
 </form>
 <p class="msg" role="status" aria-live="polite"></p>
       <p class="small">On iPhone first and in testing now. Android is next.</p>
+      <p class="small"><a href="#moving">Military move coming up? See how it helps</a></p>
     </div>
     <div class="stage">
       <div class="phone"><div><img src="img/app-pick.webp" alt="Rehang’s Today’s pick screen: a lilac tee, silver puffer, wide-leg pants and white sneakers, with the reason it chose them" width="780" height="1688"></div></div>
@@ -221,6 +230,23 @@ footer span:first-child{margin-right:auto}
 <span class="tag" style="left:53.2%;top:66.0%">E</span>
 <span class="tag" style="left:53.2%;top:81.0%">F</span>
     </div>
+  </div>
+</section>
+
+<section class="move" id="moving" aria-labelledby="moveh">
+  <div class="wrap">
+    <div class="binhead">
+      <h2 id="moveh">Military move? Know what’s in every box</h2>
+      <p class="lede">The movers pack and seal it all. Rehang remembers which clothes went where, so setting up the closet at your next home takes a lot less digging.</p>
+    </div>
+    <video id="movevid" controls muted playsinline preload="none" poster="img/moving-poster.webp" aria-label="A closet is packed into three moving boxes. Each box gets a Rehang QR label. A truck drives from California to North Carolina. The new closet is scanned, then each box is scanned to show where its clothes go. No sound."><source src="img/moving.mp4" type="video/mp4"></video>
+    <ol class="steps">
+      <li><h3>Box up one spot at a time</h3><p>One box for the hanging rod, one for the shelves, one for the shoes.</p></li>
+      <li><h3>Stick a QR label on each box</h3><p>Print them from the app before the movers load the truck.</p></li>
+      <li><h3>Scan your new closet</h3><p>Rehang gives every rod, shelf and cubby a letter.</p></li>
+      <li><h3>Scan a box and unpack</h3><p>See what’s inside and which spot each piece goes in.</p></li>
+    </ol>
+    <p class="fine">Works for any move, across town or across the country. Rehang is not affiliated with or endorsed by the U.S. military or any moving company.</p>
   </div>
 </section>
 
@@ -263,7 +289,7 @@ footer span:first-child{margin-right:auto}
   <div class="wrap">
     <div class="binhead">
       <h2>Know what’s in the bin without opening it</h2>
-      <p class="lede">Print a QR label for a storage bin or a moving box. Scan it later to see every piece inside, so setting up the next closet is easier.</p>
+      <p class="lede">Put winter away with a QR label on the lid. Scan it later to see every piece inside, without digging.</p>
     </div>
     <video controls muted playsinline preload="none" poster="img/bins-poster.webp" aria-label="A bin is packed, labeled with a QR code and scanned to show what’s inside. Then four pieces are donated and listed on a donation record. No sound."><source src="img/bins.mp4" type="video/mp4"></video>
   </div>
@@ -374,6 +400,11 @@ let now = 0;
 const wear = (n) => { now = n; fits.forEach((x, k) => x.setAttribute('aria-pressed', k === n)); looks.forEach((x, k) => x.classList.toggle('on', k <= n)); };
 const turn = matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : setInterval(() => { if (!document.hidden) wear((now + 1) % looks.length); }, 3000);
 fits.forEach((b, n) => b.addEventListener('click', () => { clearInterval(turn); wear(n); }));
+
+// The moving clip plays by itself when you scroll to it, and pauses when you leave.
+(()=>{const v=document.getElementById('movevid');if(!v||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+let stopped=false,mine=false;v.addEventListener('pause',()=>{if(!mine&&!v.ended)stopped=true});
+new IntersectionObserver(([e])=>{if(e.isIntersecting&&!stopped&&!v.ended)v.play().catch(()=>{});else if(!e.isIntersecting&&!v.paused){mine=true;v.pause();setTimeout(()=>{mine=false},50)}},{threshold:.5}).observe(v)})();
 </script>
 </body>
 </html>
