@@ -61,6 +61,10 @@ form.wl{display:flex;gap:8px;max-width:540px}
 .wl button:disabled{opacity:.6}
 .hp{position:absolute;left:-9999px}
 .msg{min-height:28px;margin-top:12px;font-weight:600}
+.early{max-width:540px;margin:6px 0 26px;padding:20px;border-radius:10px;background:#fff;border:1px solid #9FB2C8}
+.early h3{font-size:21px}.early p{font-size:17px;color:var(--soft);margin-top:4px}
+.early .go2{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.early a{flex:1 1 200px;min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 14px;border-radius:10px;background:var(--ink);color:#fff;font-weight:600;font-size:17px;text-decoration:none}
 .small{font-size:17px;color:var(--soft)}
 
 .find{padding-block:clamp(80px,10vw,148px)}
@@ -192,6 +196,7 @@ footer span:first-child{margin-right:auto}
 <button type="submit">Join the waitlist</button>
 </form>
 <p class="msg" role="status" aria-live="polite"></p>
+<div class="early" hidden></div>
       <p class="small">On iPhone first and in testing now. Android is next.</p>
       <p class="small"><a href="#moving">Military move coming up? See how it helps</a></p>
     </div>
@@ -341,6 +346,7 @@ footer span:first-child{margin-right:auto}
 <button type="submit">Join the waitlist</button>
 </form>
 <p class="msg" role="status" aria-live="polite"></p>
+<div class="early" hidden></div>
   </div>
 </section>
 </main>
@@ -360,6 +366,23 @@ const SUPABASE_URL = 'https://rbhdcdkugeieqryufkou.supabase.co';
 const PUBLIC_KEY = 'sb_publishable_IwdtAcVuVlDH8O5xRzvJMA_hjOs-q18';
 const params = new URLSearchParams(location.search);
 const source = (params.get('ref') || params.get('utm_source') || document.referrer.replace(/^https?:\/\/([^/]+).*/, '$1') || 'direct').slice(0, 60);
+// After joining: links to the test versions, only while they're switched on in Supabase (table test_links).
+const safe = (u, hosts) => { try { const x = new URL(u); return x.protocol === 'https:' && hosts.includes(x.hostname) ? x.href : ''; } catch { return ''; } };
+async function offerTest(box) {
+  try {
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/test_links?select=phone,url,group_url`, { headers: { apikey: PUBLIC_KEY } });
+    const rows = r.ok ? await r.json() : [];
+    const ios = rows.find((x) => x.phone === 'iphone'), droid = rows.find((x) => x.phone === 'android');
+    const buttons = [];
+    if (ios) buttons.push(['Try it on iPhone', safe(ios.url, ['testflight.apple.com'])]);
+    if (droid) { if (droid.group_url) buttons.push(['Android 1: join the testers', safe(droid.group_url, ['groups.google.com'])]); buttons.push([droid.group_url ? 'Android 2: get the app' : 'Try it on Android', safe(droid.url, ['play.google.com'])]); }
+    const good = buttons.filter((b) => b[1]);
+    if (!good.length) return;
+    box.innerHTML = '<h3>Want to try it early?</h3><p>It’s a test version, so expect a few rough spots. For adults 18 and over.</p><div class="go2"></div>';
+    for (const [label, href] of good) { const a = document.createElement('a'); a.textContent = label; a.href = href; a.target = '_blank'; a.rel = 'noopener'; box.lastChild.append(a); }
+    box.hidden = false;
+  } catch { /* they're still on the list */ }
+}
 document.querySelectorAll('form.wl').forEach((form) => {
   const msg = form.nextElementSibling;
   form.addEventListener('submit', async (e) => {
@@ -374,7 +397,7 @@ document.querySelectorAll('form.wl').forEach((form) => {
         headers: { apikey: PUBLIC_KEY, Authorization: `Bearer ${PUBLIC_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
         body: JSON.stringify({ email, source }),
       });
-      if (r.ok || r.status === 409) { msg.textContent = "You're on the list! We'll email you when Rehang is ready."; form.reset(); }
+      if (r.ok || r.status === 409) { msg.textContent = "You're on the list! We'll email you when Rehang is ready."; form.reset(); offerTest(msg.nextElementSibling); }
       else { msg.textContent = 'Something went wrong. Please try again in a minute.'; }
     } catch { msg.textContent = 'Something went wrong. Please check your connection.'; }
     btn.disabled = false;
