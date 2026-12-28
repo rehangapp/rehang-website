@@ -6,7 +6,7 @@
 <title>Rehang™: your rotating closet</title>
 <meta name="description" content="Rehang helps you clear out your closet, organize what’s left and get a daily outfit from clothes you already own. Join the waitlist.">
 <meta property="og:title" content="Rehang™: your rotating closet">
-<meta property="og:description" content="Love it, wear it, or let it go. Clear out your closet, organize what’s left and get dressed from it.">
+<meta property="og:description" content="Love it, wear it, or let it go. Clear out your closet, organize what’s left and get dressed from your phone.">
 <meta property="og:image" content="https://rehang.app/img/share.jpg">
 <meta property="og:url" content="https://rehang.app">
 <meta name="twitter:card" content="summary_large_image">
@@ -192,7 +192,7 @@ footer span:first-child{margin-right:auto}
   <div class="wrap herogrid">
     <div class="copy">
       <h1>Love it, wear it, or let it go.</h1>
-      <p class="lede">Rehang is an app that helps you clear out your closet, organize what’s left and get dressed from it.</p>
+      <p class="lede">Clear out your closet, organize what’s left and get dressed from your phone, without even touching the clothes in the closet.</p>
       <ul class="does">
         <li><b>Cuts the clutter</b> by spotting what you never wear. Donate it, and keep a record.</li>
         <li><b>Organizes every piece</b> by rod, shelf or bin, so you can always find it.</li>
@@ -206,7 +206,7 @@ footer span:first-child{margin-right:auto}
 </form>
 <p class="msg" role="status" aria-live="polite"></p>
 <div class="early" hidden></div>
-      <p class="small">On iPhone first and in testing now. Android is next.</p>
+      <p class="small">Testing now. Make a cleaner closet your New Year’s resolution.</p>
       <p class="small"><a href="#moving">Military move coming up? See how it helps</a></p>
     </div>
     <div class="stage">
@@ -387,7 +387,7 @@ async function offerTest(box) {
     if (droid) { if (droid.group_url) buttons.push(['Android 1: join the testers', safe(droid.group_url, ['groups.google.com'])]); buttons.push([droid.group_url ? 'Android 2: get the app' : 'Try it on Android', safe(droid.url, ['play.google.com'])]); }
     const good = buttons.filter((b) => b[1]);
     if (!good.length) return;
-    box.innerHTML = '<h3>Want to try it early?</h3><p>It’s a test version, so expect a few rough spots. For adults 18 and over.</p><div class="go2"></div>';
+    box.innerHTML = '<h3>Want to try it early?</h3><p>It’s a test version, so expect a few rough spots. For adults 18 and over.' + (droid ? '' : ' Android is coming soon.') + '</p><div class="go2"></div>';
     for (const [label, href] of good) { const a = document.createElement('a'); a.textContent = label; a.href = href; a.target = '_blank'; a.rel = 'noopener'; box.lastChild.append(a); }
     box.hidden = false;
   } catch { /* they're still on the list */ }
