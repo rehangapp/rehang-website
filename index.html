@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rehang™: your rotating closet</title>
-<meta name="description" content="Rehang knows what you own, where it hangs and when you last wore it. Get outfits from your own closet and let go of the rest. Join the waitlist.">
+<meta name="description" content="Rehang helps you clear out your closet, organize what’s left and get a daily outfit from clothes you already own. Join the waitlist.">
 <meta property="og:title" content="Rehang™: your rotating closet">
-<meta property="og:description" content="Love it, wear it, or let it go. Get outfits from your own closet and let go of the rest.">
+<meta property="og:description" content="Love it, wear it, or let it go. Clear out your closet, organize what’s left and get dressed from it.">
 <meta property="og:image" content="https://rehang.app/img/share.jpg">
 <meta property="og:url" content="https://rehang.app">
 <meta name="twitter:card" content="summary_large_image">
@@ -37,8 +37,11 @@ a{color:inherit}
 .logo sup{font-size:11px;font-weight:500;letter-spacing:0}
 .navcta{color:#fff;font-weight:600;text-underline-offset:6px;text-decoration-thickness:1px}
 .herogrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;min-height:min(810px,calc(100vh - 98px))}
-.copy{padding:clamp(124px,18.5vh,176px) 0 56px;position:relative;z-index:5}
-.copy .lede{margin:30px 0 32px}
+.copy{padding:clamp(148px,18.5vh,176px) 0 56px;position:relative;z-index:5}
+.copy .lede{margin:22px 0 20px}.copy h1{font-size:clamp(46px,min(5.7vw,9vh),80px)}
+.does{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;max-width:600px;font-size:17px;line-height:1.4;color:var(--soft)}
+@media (min-width:1181px) and (max-width:1400px){.does{max-width:530px}}
+.does b{display:block;color:var(--ink);font-weight:650}
 /* her on the right, the app beside her */
 .her{position:absolute;right:0;top:0;bottom:0;width:46%;margin:0}
 .her img{width:100%;height:100%;object-fit:cover;object-position:50% 9%}
@@ -154,7 +157,7 @@ footer span:first-child{margin-right:auto}
 @media (max-width:900px){
   .herogrid,.findgrid,.snapgrid,.binhead,.life,.trygrid,.famgrid{grid-template-columns:minmax(0,1fr)}
   .herogrid{min-height:0}.navcta{color:var(--ink)}
-  .copy{padding:34px 0 20px}.rail{--u:min(.36vw,2.6px);position:relative;top:0;width:auto;padding:0 var(--pad)}
+  .copy{padding:34px 0 20px}.does{grid-template-columns:minmax(0,1fr);gap:12px}.rail{--u:min(.36vw,2.6px);position:relative;top:0;width:auto;padding:0 var(--pad)}
   .her{position:relative;width:auto;height:min(620px,140vw)}.her img{object-position:50% 9%}
   .stage{display:none}
   .trytext{padding-block:72px 0}.model{order:2;height:min(640px,132vw);margin-inline:calc(-1*var(--pad))}
@@ -189,7 +192,13 @@ footer span:first-child{margin-right:auto}
   <div class="wrap herogrid">
     <div class="copy">
       <h1>Love it, wear it, or let it go.</h1>
-      <p class="lede">Rehang knows what you own, where it hangs and when you last wore it. It picks outfits from your own closet and helps the rest find a new home.</p>
+      <p class="lede">Rehang is an app that helps you clear out your closet, organize what’s left and get dressed from it.</p>
+      <ul class="does">
+        <li><b>Cuts the clutter</b> by spotting what you never wear. Donate it, and keep a record.</li>
+        <li><b>Organizes every piece</b> by rod, shelf or bin, so you can always find it.</li>
+        <li><b>Picks your outfit every day</b> from your own closet, for the weather and your plans.</li>
+        <li><b>Shows it on you</b> before you get dressed, using your own photo.</li>
+      </ul>
       <form class="wl" id="join" novalidate>
 <input type="email" name="email" placeholder="you@email.com" autocomplete="email" required aria-label="Email address">
 <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
