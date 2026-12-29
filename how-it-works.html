@@ -15,15 +15,15 @@
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=1">
+<link rel="stylesheet" href="site.css?v=4">
 </head>
 <body>
-<header class="page">
-  <div class="wrap nav">
+<div class="bar"><div class="wrap nav">
     <a class="logo" href="/"><svg width="44" height="44" viewBox="14 14 92 92" aria-hidden="true"><path d="M98 60 A38 38 0 1 1 80 27.5" stroke="#FF7A59" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M68 20 L82 27 L77 41" stroke="#FF7A59" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 47 a5.5 5.5 0 1 1 5.5 5.5 v3.5 L39 73 H82 L60.5 56" stroke="#0F1B38" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rehang<sup>™</sup></span></a>
     <nav class="links" aria-label="Main"><a href="how-it-works.html" aria-current=page>How it works</a><a href="organize.html">Organize</a><a href="family.html">Family</a><a href="moving.html">Moving</a><a class="cta" href="#join2">Join the waitlist</a></nav>
     <details class="menu"><summary>Menu</summary><nav aria-label="Main"><a href="how-it-works.html" aria-current=page>How it works</a><a href="organize.html">Organize</a><a href="family.html">Family</a><a href="moving.html">Moving</a><a href="#join2">Join the waitlist</a></nav></details>
-  </div>
+</div></div>
+<header class="page">
   <div class="wrap top">
     <h1>How Rehang works</h1>
     <p class="lede">Six steps, with what to tap and what happens behind the scenes. The first one takes about five minutes.</p>
@@ -38,9 +38,17 @@
     <h2><span class="n">1</span>Add your clothes</h2>
     <p class="lede">Start with one drawer. You don’t need the whole closet for Rehang to be useful.</p>
     <ol class="do"><li>On Home, tap <b>Add to my closet</b>.</li><li>Lay the piece flat in good light and shoot from above. A few pieces in one photo is fine.</li><li>Tap <b>Rapid snap</b> to keep the camera open and go through a whole drawer.</li><li>Check the name, type and color, then tap <b>Add</b>.</li><li>Short on time? Tap <b>Build from photos of you</b> and pick old photos. Rehang finds the clothes in them.</li></ol>
-    <div class="behind"><b>Behind the scenes</b>AI looks at the photo and fills in the name, type and color. Snap the label and it reads the brand and size. It also checks whether you already own that piece. On iPhone, the background is cleaned up on the phone itself.</div>
+    <div class="behind"><b>Behind the scenes</b>AI looks at the photo and fills in the name, type and color. When you snap a tag, it reads the size, brand and fabric, then deletes that photo. It also checks whether you already own that piece. On iPhone, the background is cleaned up on the phone itself.</div>
   </div>
   <figure><div class="phone"><div><img src="img/how-add.webp" alt="Add clothes screen with rapid snap, build from photos of you and one photo" width="780" height="1688" loading="lazy"></div></div></figure>
+  <div class="tagbox">
+    <div><h3>Snap the tag, skip the typing</h3>
+      <p>Works on shirts, pants, jackets, anything with a readable label.</p>
+      <ol class="do"><li>Take a picture of the piece first.</li><li>Under its name, tap <b>Snap the tag for size &amp; brand</b>.</li><li>Hold the camera close, in good light, with the tag flat.</li><li>Check what it filled in.</li></ol>
+      <p class="small">Already added it? Open the piece in your closet and tap <b>Scan the tag</b>. Knowing the size also lets Rehang point out what may not fit anymore.</p></div>
+    <img src="img/tag-label.webp" alt="A sewn-in clothing tag that says Sample Brand, size M, 100% cotton" width="720" height="784" loading="lazy">
+    <img class="app" src="img/tag-app.webp" alt="The same piece in the app, with size M and Sample Brand filled in" width="692" height="694" loading="lazy">
+  </div>
 </section>
 <section class="gstep" id="map">
   <div>
@@ -63,9 +71,9 @@
 <section class="gstep" id="try">
   <div>
     <h2><span class="n">4</span>See it on you</h2>
-    <p class="lede">Add one full-length photo of yourself and see the outfit before you change.</p>
-    <ol class="do"><li>Under today’s pick, tap <b>Try it on</b>.</li><li>Add a head-to-toe photo: plain wall, bright light, fitted clothes.</li><li>Wait about 20 seconds.</li><li>Tap <b>Love it, I’m wearing this</b> to log it.</li></ol>
-    <div class="behind"><b>Behind the scenes</b>The first time, your background is swapped for a plain studio wall. Then AI dresses you in the top and bottom. It’s a preview, so fit and color are close but not exact. Adults only. While we’re testing, everyone gets 45 AI pictures a month.</div>
+    <p class="lede">Add one photo of yourself, one time. After that, any outfit is a tap away.</p>
+    <ol class="do"><li><b>Just once:</b> add a head-to-toe photo while you set up your profile. Plain wall, bright light, fitted clothes. Rehang saves it on your phone.</li><li>From then on, tap <b>Try it on</b> under today’s pick.</li><li>Wait about 20 seconds.</li><li>Tap <b>Love it, I’m wearing this</b> to log it.</li></ol>
+    <div class="behind"><b>Behind the scenes</b>Your saved photo is reused every time, and you can change it whenever you like. The first time, its background is swapped for a plain studio wall. Then AI dresses you in the top and bottom. It’s a preview, so fit and color are close but not exact. Adults only. While we’re testing, everyone gets 45 AI pictures a month.</div>
   </div>
   <figure><div class="shot"><img src="img/try-3.webp" alt="A woman in a lilac tee, wide-leg pants and black boots in front of a blue-gray wall" loading="lazy"><span class="ai">AI-generated model</span></div></figure>
 </section>
@@ -112,18 +120,14 @@
   </div>
 </section>
 </main>
-<footer>
-  <div class="wrap">
-    <span>© 2026 Rolling Vans LLC. Rehang™. People, clothes, closets and records shown are examples. The woman pictured is AI-generated.</span>
-    <a href="how-it-works.html">How it works</a>
-    <a href="organize.html">Organize</a>
-    <a href="family.html">Family</a>
-    <a href="moving.html">Moving</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="support.html">Support</a>
-    <a href="mailto:chris@rehang.app">chris@rehang.app</a>
+<footer class="foot">
+  <div class="wrap footgrid">
+    <div class="fbrand"><a class="logo" href="/"><svg width="44" height="44" viewBox="14 14 92 92" aria-hidden="true"><path d="M98 60 A38 38 0 1 1 80 27.5" stroke="#FF7A59" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M68 20 L82 27 L77 41" stroke="#FF7A59" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 47 a5.5 5.5 0 1 1 5.5 5.5 v3.5 L39 73 H82 L60.5 56" stroke="#0F1B38" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rehang<sup>™</sup></span></a><p>Love it, wear it, or let it go.</p></div>
+    <nav aria-label="Features"><b>Features</b><a href="how-it-works.html">How it works</a><a href="organize.html">Organize</a><a href="family.html">Family</a><a href="moving.html">Moving</a></nav>
+    <nav aria-label="Help"><b>Help</b><a href="index.html#faq">Questions</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="mailto:chris@rehang.app">chris@rehang.app</a></nav>
+    <p class="legal">© 2026 Rolling Vans LLC, California. Rehang™. People, clothes, closets and records shown are examples. The woman pictured is AI-generated.</p>
   </div>
 </footer>
-<script src="site.js?v=1"></script>
+<script src="site.js?v=4"></script>
 </body>
 </html>

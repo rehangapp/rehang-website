@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rehang help and support</title>
 <link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="site.css?v=4">
 <style>
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 body{margin:0;font:18px/1.6 Archivo,system-ui,sans-serif;color:#0F1B38;background:#fff}
 .top{background:#EDEFF8;padding:24px max(5vw,20px)}
 .top a{color:#0F1B38;text-decoration:none;font-weight:680;font-stretch:112%;font-size:27px;letter-spacing:-.02em}
-main{max-width:740px;margin:0 auto;padding:48px max(5vw,20px) 88px}
+main ul{padding-left:22px}main{max-width:740px;margin:0 auto;padding:48px max(5vw,20px) 88px}
 h1{font-size:clamp(34px,5vw,48px);line-height:1.05;font-weight:560;font-stretch:122%;letter-spacing:-.035em;margin:0 0 10px}
 h2{font-size:29px;font-weight:600;line-height:1.2;margin:52px 0 8px}
 p{margin:0 0 12px}ul{margin:0 0 12px;padding-left:22px}li{margin-bottom:10px}
@@ -21,7 +22,12 @@ a{color:#2C4F92}
 </style>
 </head>
 <body>
-<div class="top"><a href="/">Rehang</a></div>
+<div class="bar"><div class="wrap nav">
+    <a class="logo" href="/"><svg width="44" height="44" viewBox="14 14 92 92" aria-hidden="true"><path d="M98 60 A38 38 0 1 1 80 27.5" stroke="#FF7A59" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M68 20 L82 27 L77 41" stroke="#FF7A59" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 47 a5.5 5.5 0 1 1 5.5 5.5 v3.5 L39 73 H82 L60.5 56" stroke="#0F1B38" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rehang<sup>™</sup></span></a>
+    <nav class="links" aria-label="Main"><a href="how-it-works.html">How it works</a><a href="organize.html">Organize</a><a href="family.html">Family</a><a href="moving.html">Moving</a><a class="cta" href="index.html#join2">Join the waitlist</a></nav>
+    <details class="menu"><summary>Menu</summary><nav aria-label="Main"><a href="how-it-works.html">How it works</a><a href="organize.html">Organize</a><a href="family.html">Family</a><a href="moving.html">Moving</a><a href="index.html#join2">Join the waitlist</a></nav></details>
+</div></div>
+
 <main>
 <h1>Help and support</h1>
 <p>Email <a href="mailto:chris@rehang.app">chris@rehang.app</a> with a question, a problem or an idea. A screenshot and the version number at the bottom of the Home screen help us fix things faster.</p>
@@ -46,5 +52,14 @@ a{color:#2C4F92}
 <h2>Privacy</h2>
 <p>Read our <a href="privacy.html">privacy policy</a>. Rehang is a product of Rolling Vans LLC, California.</p>
 </main>
+<footer class="foot">
+  <div class="wrap footgrid">
+    <div class="fbrand"><a class="logo" href="/"><svg width="44" height="44" viewBox="14 14 92 92" aria-hidden="true"><path d="M98 60 A38 38 0 1 1 80 27.5" stroke="#FF7A59" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M68 20 L82 27 L77 41" stroke="#FF7A59" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M55 47 a5.5 5.5 0 1 1 5.5 5.5 v3.5 L39 73 H82 L60.5 56" stroke="#0F1B38" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Rehang<sup>™</sup></span></a><p>Love it, wear it, or let it go.</p></div>
+    <nav aria-label="Features"><b>Features</b><a href="how-it-works.html">How it works</a><a href="organize.html">Organize</a><a href="family.html">Family</a><a href="moving.html">Moving</a></nav>
+    <nav aria-label="Help"><b>Help</b><a href="index.html#faq">Questions</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="mailto:chris@rehang.app">chris@rehang.app</a></nav>
+    <p class="legal">© 2026 Rolling Vans LLC, California. Rehang™. People, clothes, closets and records shown are examples. The woman pictured is AI-generated.</p>
+  </div>
+</footer>
+<script src="site.js?v=4"></script>
 </body>
 </html>

@@ -220,3 +220,94 @@ footer span:first-child{flex:1 0 100%}
   .passgrid{grid-template-columns:minmax(0,1fr)}
   .data table,.data tbody,.data tr,.data td,.data tbody th{display:block;width:auto}.data thead{display:none}.data tbody th{border-top:1px solid #3B4A6E;padding:20px 0 4px}.data td{border:0;padding:0 0 6px}.data td:last-child{padding-bottom:20px}
 }
+
+/* ---- second pass: header bar, main page sections, footer ---- */
+html{scroll-padding-top:96px}
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #C6D2DE}
+.nav{padding-block:14px;z-index:9}
+.bar .links a:not(.cta){color:var(--ink)}
+.bar .menu summary{background:#fff}
+@media (min-width:1000px){.links{display:flex}.menu{display:none}}
+@media (max-width:999px){.links{display:none}.menu{display:block}}
+.rail{top:20px}
+.copy{padding:clamp(128px,17vh,168px) 0 64px}
+.herogrid{min-height:min(760px,calc(100vh - 78px))}
+.copy h1{font-size:clamp(46px,min(6.3vw,10vh),88px)}
+.copy .lede{margin:26px 0 32px;max-width:25em}
+/* what it does */
+.what{padding-block:clamp(48px,5vw,72px)}
+.what .does{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(24px,3.4vw,52px);max-width:none;margin:0;font-size:18px;line-height:1.45}
+.what .does b{font-size:21px;line-height:1.25;letter-spacing:-.01em;margin-bottom:6px}
+/* three steps: whole screens */
+.how{padding-block:clamp(80px,9vw,132px)}
+.three .phone,.three li:not(:last-child) .phone{width:min(270px,100%);height:auto;margin:0;padding:7px;border-radius:46px}
+.three .phone div,.three li:not(:last-child) .phone div{border-radius:39px;height:auto}
+.three p{min-height:3.1em}
+/* somewhere to go */
+.out{padding-block:clamp(80px,10vw,148px)}
+.out h2,.tiles h2{max-width:14em}
+.outgrid{margin-top:60px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,4.4vw,64px) clamp(28px,3.4vw,52px)}
+.pane{background:var(--studio);border-radius:6px;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:28px;height:320px;margin-bottom:20px}
+.o1{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(28px,3.4vw,52px);align-items:center}
+.o1 .pane{background:var(--sky);height:auto;padding:52px 52px 0;margin:0}
+.o1 .pane img{width:100%;box-shadow:0 10px 24px rgba(20,40,80,.18)}.o1 h3{font-size:clamp(26px,2.4vw,34px);line-height:1.12;letter-spacing:-.02em;margin-bottom:10px}
+.o2 .pane>img{height:138px;width:auto}
+.out .ring span{background:#fff}
+.outgrid p{color:var(--soft);margin-top:4px}
+/* picture links */
+.tiles{padding-block:0 clamp(80px,10vw,148px)}
+.tiles ul{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,2.8vw,42px)}
+.tiles a{display:block;text-decoration:none}
+.pict{display:block;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:linear-gradient(160deg,var(--pearl),var(--sky));margin-bottom:20px}
+.pict>img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.pict .phone{width:66%;margin:13% auto 0;padding:6px;border-radius:38px}.pict .phone div{border-radius:32px}
+.tiles b{display:block;font-size:clamp(24px,2vw,29px);font-weight:600;letter-spacing:-.02em;line-height:1.15;margin-bottom:6px}
+.tiles a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.tiles a>span:last-child{color:var(--soft)}
+/* privacy */
+.safe{background:var(--ink);color:#fff;padding-block:clamp(72px,8vw,120px)}
+.safe ul{list-style:none;margin:48px 0 40px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(28px,4vw,64px);color:var(--pale)}
+.safe b{display:block;color:#fff;font-size:23px;font-weight:600;line-height:1.25;margin-bottom:6px}
+.safe a{font-weight:600;text-underline-offset:6px;text-decoration-thickness:1px}
+/* questions */
+.faq{padding-block:clamp(80px,9vw,136px)}
+.faq>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:40px clamp(36px,6vw,96px);align-items:start}
+.faq .lede{margin-top:20px}
+.qa{border-top:1px solid #B9C7D6}
+.qa details{border-bottom:1px solid #B9C7D6}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;align-items:center;font-size:21px;font-weight:600;line-height:1.3;padding:22px 0}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:'';flex:none;width:11px;height:11px;border:solid var(--ink);border-width:0 2.5px 2.5px 0;rotate:45deg;translate:-4px -3px;transition:rotate .2s}
+.qa details[open] summary::after{rotate:225deg;translate:-4px 3px}
+.qa p{color:var(--soft);padding:0 48px 24px 0;max-width:36em}
+/* footer */
+.foot{background:var(--ink);color:var(--pale);padding-block:64px 36px;font-size:17px}
+.foot .footgrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:40px clamp(28px,5vw,80px)}
+.foot .logo{color:#fff}.foot .logo path:last-child{stroke:#fff}.fbrand p{margin-top:12px}
+.foot .logo span{flex:none;margin:0}
+.foot nav{display:grid;gap:4px;align-content:start;justify-items:start}.foot nav b{color:#fff;font-weight:600;margin-bottom:6px}
+.foot nav a{text-decoration:none;padding:5px 0}.foot nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.legal{grid-column:1/-1;border-top:1px solid #3B4A6E;padding-top:24px;font-size:15px}
+@media (max-width:900px){
+  .rail{top:0;padding-top:0;margin-top:14px}.copy{padding:30px 0 44px}.herogrid{min-height:0}
+  .what .does{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .three .phone,.three li:not(:last-child) .phone{width:min(270px,78vw);height:auto;margin:0 auto}.three p{min-height:0}
+  .o1{grid-template-columns:minmax(0,1fr);gap:20px}.o1 .pane{padding:28px 28px 0}
+  .faq>.wrap{grid-template-columns:minmax(0,1fr)}
+  .foot .footgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fbrand{grid-column:1/-1}
+}
+@media (max-width:760px){.outgrid{grid-template-columns:minmax(0,1fr)}.pane{height:270px}.tiles ul,.safe ul{grid-template-columns:minmax(0,1fr)}.tiles ul{gap:44px}.pict{aspect-ratio:1/1}.pict .phone{width:58%}}
+@media (max-width:520px){.what .does{grid-template-columns:minmax(0,1fr);gap:22px}.qa summary{font-size:19px}.qa p{padding-right:12px}}
+.bar .links a,.bar .menu a,.bar .logo{color:var(--ink)}.foot nav a,.legal a{color:var(--pale)}.foot a.logo{color:#fff}
+.bar p,.foot p{margin-bottom:0}
+@media (max-width:520px){.pane{gap:14px;height:240px}.o2 .pane>img{height:96px}.o1 .pane{height:auto}.three .phone,.three li:not(:last-child) .phone{width:216px;padding:6px;border-radius:38px}.three .phone div,.three li:not(:last-child) .phone div{border-radius:32px}.three{gap:44px}}
+.ai{background:rgba(255,255,255,.86);padding:3px 9px;border-radius:5px}
+@media (min-width:901px) and (max-width:1300px){.copy form.wl{max-width:430px}.copy .wl button{padding:0 18px}}
+/* snap the tag */
+.tagbox{grid-column:1/-1;background:var(--pearl);border-radius:6px;padding:clamp(24px,3.6vw,52px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.86fr);gap:clamp(22px,2.6vw,40px);align-items:center}
+.tagbox h3{font-size:clamp(26px,2.4vw,34px);line-height:1.12;letter-spacing:-.02em;margin-bottom:10px}.tagbox p{color:var(--soft)}.tagbox .small{margin-top:20px}
+.gstep .tagbox ol.do{margin-top:20px}
+.tagbox>img{width:100%;border-radius:6px}.tagbox>.app{border-radius:14px;box-shadow:0 10px 24px rgba(20,40,80,.18)}
+@media (max-width:1000px){.tagbox{grid-template-columns:repeat(2,minmax(0,1fr))}.tagbox>div{grid-column:1/-1}}
+@media (max-width:520px){.tagbox{gap:16px;padding:24px 18px}}
+.copy .keep{margin-bottom:14px;max-width:30em}.copy .keep b{color:var(--ink);font-weight:650}
