@@ -53,14 +53,19 @@ const show = (b) => {
 document.querySelectorAll('.pieces button').forEach((b) => b.addEventListener('click', () => show(b)));
 show(document.querySelector('.pieces button'));
 }
-if (document.querySelector('.fits')) {
-// Try it on: outfits take turns until someone picks one.
-const fits = [...document.querySelectorAll('.fits button')], looks = [...document.querySelectorAll('.model img')];
-let now = 0;
-const wear = (n) => { now = n; fits.forEach((x, k) => x.setAttribute('aria-pressed', k === n)); looks.forEach((x, k) => x.classList.toggle('on', k <= n)); };
-const turn = matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : setInterval(() => { if (!document.hidden) wear((now + 1) % looks.length); }, 3000);
-fits.forEach((b, n) => b.addEventListener('click', () => { clearInterval(turn); wear(n); }));
-
+if (document.querySelector('.booth')) {
+// Try it on: a tab for each kind of day, three outfits under each. Tap one to see it in the mirror.
+const press = (all, on) => all.forEach((x) => x.setAttribute('aria-pressed', x === on));
+const tabs = [...document.querySelectorAll('.tabs button')], racks = [...document.querySelectorAll('.opts')];
+const figs = [...document.querySelectorAll('.mirror figure')], outfits = [...document.querySelectorAll('.opts > button')];
+const wear = (b) => { press([...b.parentNode.children].filter((x) => x.tagName === 'BUTTON'), b); figs.forEach((f, k) => { f.hidden = k !== outfits.indexOf(b); }); };
+outfits.forEach((b) => b.addEventListener('click', () => wear(b)));
+tabs.forEach((t, n) => t.addEventListener('click', () => {
+  press(tabs, t); racks.forEach((r, k) => { r.hidden = k !== n; });
+  wear(racks[n].querySelector(':scope > button[aria-pressed=true]'));
+}));
+const ticks = [...document.querySelectorAll('.bag input')];
+ticks.forEach((t) => t.addEventListener('change', () => { document.querySelector('.left').textContent = ticks.filter((x) => !x.checked).length; }));
 }
 // The moving clip plays by itself when you scroll to it, and pauses when you leave.
 (()=>{const v=document.getElementById('movevid');if(!v||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;

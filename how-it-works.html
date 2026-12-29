@@ -15,7 +15,7 @@
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=4">
+<link rel="stylesheet" href="site.css?v=6">
 </head>
 <body>
 <div class="bar"><div class="wrap nav">
@@ -37,8 +37,8 @@
   <div>
     <h2><span class="n">1</span>Add your clothes</h2>
     <p class="lede">Start with one drawer. You don’t need the whole closet for Rehang to be useful.</p>
-    <ol class="do"><li>On Home, tap <b>Add to my closet</b>.</li><li>Lay the piece flat in good light and shoot from above. A few pieces in one photo is fine.</li><li>Tap <b>Rapid snap</b> to keep the camera open and go through a whole drawer.</li><li>Check the name, type and color, then tap <b>Add</b>.</li><li>Short on time? Tap <b>Build from photos of you</b> and pick old photos. Rehang finds the clothes in them.</li></ol>
-    <div class="behind"><b>Behind the scenes</b>AI looks at the photo and fills in the name, type and color. When you snap a tag, it reads the size, brand and fabric, then deletes that photo. It also checks whether you already own that piece. On iPhone, the background is cleaned up on the phone itself.</div>
+    <ol class="do"><li>On Home, tap <b>Add to my closet</b>.</li><li>Lay the piece flat in good light and shoot from above. A few pieces in one photo is fine.</li><li>Tap <b>Rapid snap</b> to keep the camera open and go through a whole drawer.</li><li>Check the name, type and color, then tap <b>Add</b>.</li><li>Short on time? Tap <b>Build from photos of you</b> and pick old photos. Rehang finds the clothes in them.</li><li>Just went shopping? Tap <b>Add from a receipt</b>. A paper receipt or a screenshot of an online order both work.</li></ol>
+    <div class="behind"><b>Behind the scenes</b>AI looks at the photo and fills in the name, type and color. When you snap a tag, it reads the size, brand and fabric, then deletes that photo. On a receipt, it reads the date, names, sizes and prices, and can search for an item number online. It also checks whether you already own that piece. On iPhone, the background is cleaned up on the phone itself.</div>
   </div>
   <figure><div class="phone"><div><img src="img/how-add.webp" alt="Add clothes screen with rapid snap, build from photos of you and one photo" width="780" height="1688" loading="lazy"></div></div></figure>
   <div class="tagbox">
@@ -90,7 +90,7 @@
   <div>
     <h2><span class="n">6</span>Let go of the rest</h2>
     <p class="lede">Clothes you skip don’t vanish into the back of the closet. They show up in one list.</p>
-    <ol class="do"><li>Open the <b>Cycle out</b> tab.</li><li>Pick how long is too long, from 3 to 18 months.</li><li>For each piece: wear it, keep it, or let it go.</li><li>Donating? Add the charity and a photo of the receipt, then save your record as a PDF.</li></ol>
+    <ol class="do"><li>Open the <b>Cycle out</b> tab.</li><li>Pick how long is too long, from 3 to 18 months.</li><li>For each piece: wear it, keep it, or let it go.</li><li>Donating? Add the charity and a photo of their receipt. At tax time, save the year’s total as a PDF.</li><li>Selling? Tap <b>Sold</b> and add what you got for it. Your totals are in the <b>Gone</b> tab.</li></ol>
     <div class="behind"><b>Behind the scenes</b>There’s no AI here. Your phone compares dates and the hearts you gave each piece. Donation values start at typical thrift-store prices, and you can change them. The record is your own, not tax advice.</div>
   </div>
   <figure><div class="phone"><div><img src="img/how-out.webp" alt="Cycle out tab: two low-rated pieces and clothes not worn in a while" width="780" height="1688" loading="lazy"></div></div></figure>
@@ -101,7 +101,7 @@
   <div class="wrap">
     <h2>What stays, and what gets sent</h2>
     <p class="lede">Rehang asks before it sends anything to AI. You can turn AI off anytime and still use your closet.</p>
-    <table><thead><tr><th scope="col">What</th><th scope="col">What happens to it</th><th scope="col">Who sees it</th></tr></thead><tbody><tr><th scope="row">Your closet, photos and wear history</th><td>Stay on your phone. Save a backup anytime.</td><td>Nobody, unless you use a feature below.</td></tr><tr><th scope="row">Photos you ask AI to look at, and your clothes list for outfits</th><td>Sent through our server to get an answer.</td><td>Anthropic, our AI provider</td></tr><tr><th scope="row">Your try-on photo and the clothes in it</th><td>Sent only when you try something on.</td><td>FASHN, which makes the picture</td></tr><tr><th scope="row">Your location</th><td>Rounded to about a mile, for the weather.</td><td>Open-Meteo</td></tr><tr><th scope="row">Your calendar</th><td>Read on your phone. Only a general label and time are used for outfit ideas.</td><td>Event names and details are never sent</td></tr><tr><th scope="row">Clothes you offer in My circle</th><td>Stored online so your circle can see them.</td><td>People in that circle, and Supabase, our hosting provider</td></tr></tbody></table>
+    <table><thead><tr><th scope="col">What</th><th scope="col">What happens to it</th><th scope="col">Who sees it</th></tr></thead><tbody><tr><th scope="row">Your closet, photos and wear history</th><td>Stay on your phone. Save a backup anytime.</td><td>Nobody, unless you use a feature below.</td></tr><tr><th scope="row">Photos you ask AI to look at, and your clothes list for outfits</th><td>Sent through our server to get an answer.</td><td>Anthropic, our AI provider</td></tr><tr><th scope="row">Receipts and tags you snap</th><td>Read once, then the picture is deleted. If you tap Look up item, the store and item number are searched online.</td><td>Anthropic, our AI provider</td></tr><tr><th scope="row">Your try-on photo and the clothes in it</th><td>Sent only when you try something on.</td><td>FASHN, which makes the picture</td></tr><tr><th scope="row">Your location</th><td>Rounded to about a mile, for the weather.</td><td>Open-Meteo</td></tr><tr><th scope="row">Your calendar</th><td>Read on your phone. Only a general label and time are used for outfit ideas.</td><td>Event names and details are never sent</td></tr><tr><th scope="row">Clothes you offer in My circle</th><td>Stored online so your circle can see them.</td><td>People in that circle, and Supabase, our hosting provider</td></tr></tbody></table>
     <p class="fine">Want every detail? Read the <a href="privacy.html">privacy policy</a>.</p>
   </div>
 </section>
@@ -128,6 +128,6 @@
     <p class="legal">© 2026 Rolling Vans LLC, California. Rehang™. People, clothes, closets and records shown are examples. The woman pictured is AI-generated.</p>
   </div>
 </footer>
-<script src="site.js?v=4"></script>
+<script src="site.js?v=6"></script>
 </body>
 </html>
