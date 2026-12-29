@@ -59,10 +59,16 @@ const press = (all, on) => all.forEach((x) => x.setAttribute('aria-pressed', x =
 const tabs = [...document.querySelectorAll('.tabs button')], racks = [...document.querySelectorAll('.opts')];
 const figs = [...document.querySelectorAll('.mirror figure')], outfits = [...document.querySelectorAll('.opts > button')];
 const wear = (b) => { press([...b.parentNode.children].filter((x) => x.tagName === 'BUTTON'), b); figs.forEach((f, k) => { f.hidden = k !== outfits.indexOf(b); }); };
-outfits.forEach((b) => b.addEventListener('click', () => wear(b)));
+const mirror = document.querySelector('.mirror');
+// Keep all of her on screen after a tap, below the sticky top bar.
+const show = () => { const r = mirror.getBoundingClientRect(), bar = document.querySelector('.bar').offsetHeight;
+  if (r.top < bar - 1 || r.bottom > innerHeight + 1) scrollBy({ top: r.top - bar - Math.max(0, (innerHeight - bar - r.height) / 2), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); };
+const fetchTab = (n) => figs.slice(n * 3, n * 3 + 3).forEach((f) => { f.querySelector('img').loading = 'eager'; });
+new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { fetchTab(0); o.disconnect(); } }, { rootMargin: '400px' }).observe(mirror);
+outfits.forEach((b) => b.addEventListener('click', () => { wear(b); show(); }));
 tabs.forEach((t, n) => t.addEventListener('click', () => {
-  press(tabs, t); racks.forEach((r, k) => { r.hidden = k !== n; });
-  wear(racks[n].querySelector(':scope > button[aria-pressed=true]'));
+  fetchTab(n); press(tabs, t); racks.forEach((r, k) => { r.hidden = k !== n; });
+  wear(racks[n].querySelector(':scope > button[aria-pressed=true]')); show();
 }));
 const ticks = [...document.querySelectorAll('.bag input')];
 ticks.forEach((t) => t.addEventListener('change', () => { document.querySelector('.left').textContent = ticks.filter((x) => !x.checked).length; }));

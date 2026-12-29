@@ -322,13 +322,13 @@ html{scroll-padding-top:96px}
 .after4{margin-top:40px;color:var(--soft);max-width:44em}.after4 b{color:var(--ink);font-weight:650}
 /* try it on */
 .tryon{background:var(--pearl);padding-block:clamp(80px,9vw,136px)}
-.booth{margin-top:48px;background:#fff;border-radius:6px;overflow:hidden;display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);grid-template-rows:auto 1fr;grid-template-areas:"mirror tabs" "mirror rack"}
+.booth{margin-top:48px;background:#fff;border-radius:6px;overflow:clip;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"mirror tabs" "mirror rack"}
 .tabs{grid-area:tabs;display:flex;flex-wrap:wrap;gap:4px 26px;padding:26px clamp(20px,2.8vw,40px) 0;border-bottom:1px solid #C6D2DE}
 .tabs button{font:600 18px/1.2 Archivo,system-ui;color:var(--soft);background:none;border:0;border-bottom:3px solid transparent;padding:10px 0 12px;margin-bottom:-1px;min-height:46px;cursor:pointer}
 .tabs button:hover{color:var(--ink)}.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--coral)}
-.mirror{grid-area:mirror;position:relative;min-height:740px;background:linear-gradient(170deg,#7F97AB,#9DB2C4)}
+.mirror{grid-area:mirror;align-self:start;position:sticky;top:88px;height:clamp(420px,calc(100vh - 112px),740px);aspect-ratio:832/1114;background:linear-gradient(170deg,#7F97AB,#9DB2C4)}
 .mirror figure{position:absolute;inset:0;margin:0}.mirror figure[hidden],.opts[hidden]{display:none}
-.model1{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.model1{width:100%;height:100%;object-fit:contain}
 .board{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-content:center;padding:9%}
 .board span{background:#fff;border-radius:4px;padding:8px 8px 12px;text-align:center;font-size:16px;font-weight:600;box-shadow:0 8px 20px rgba(15,27,56,.22)}
 .board span:nth-child(odd){rotate:-2deg}.board span:nth-child(even){rotate:1.6deg;translate:0 14px}.board.b3 span:nth-child(3),.board.b5 span:nth-child(5){grid-column:1/-1;width:calc(50% - 9px);justify-self:center}
@@ -353,7 +353,10 @@ html{scroll-padding-top:96px}
 @media (max-width:860px){.tryhead{grid-template-columns:minmax(0,1fr)}
   .booth{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"tabs" "mirror" "rack"}
   .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:12px 18px 0;gap:22px}.tabs button{flex:none;font-size:17px}
-  .mirror{min-height:0;height:min(560px,118vw)}.board{padding:4% 16%;gap:10px}.board span{font-size:14px;padding:5px 5px 8px}.board.b5{padding:3% 20%}
+  .mirror{position:relative;top:0;width:100%;height:auto}.board{padding:4% 16%;gap:10px}.board span{font-size:14px;padding:5px 5px 8px}.board.b5{padding:3% 20%}
   .rack{padding:20px 18px 26px}.bag ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.out .ring{zoom:1}.o2 .pane>img{height:96px}}
 @media (max-width:520px){.ways4 ul{grid-template-columns:minmax(0,1fr)}.ways4 .pict{aspect-ratio:1.25/1}}
+/* label clear of her shoes; tabs stay in reach */
+.mirror .ai{top:12px;right:12px;bottom:auto;left:auto}
+@media (min-width:861px){.tabs{position:sticky;top:76px;background:#fff;z-index:2;align-self:start}}
