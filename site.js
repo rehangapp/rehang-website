@@ -2,7 +2,12 @@
 const SUPABASE_URL = 'https://rbhdcdkugeieqryufkou.supabase.co';
 const PUBLIC_KEY = 'sb_publishable_IwdtAcVuVlDH8O5xRzvJMA_hjOs-q18';
 const params = new URLSearchParams(location.search);
-const source = (params.get('ref') || params.get('utm_source') || document.referrer.replace(/^https?:\/\/([^/]+).*/, '$1') || 'direct').slice(0, 60);
+const source = (() => { // where this visit started, remembered while they click around the site
+  const from = document.referrer.replace(/^https?:\/\/([^/]+).*/, '$1');
+  let s = params.get('ref') || params.get('utm_source') || (from === location.host ? '' : from);
+  try { s = s || sessionStorage.getItem('from') || 'direct'; sessionStorage.setItem('from', s); } catch { s = s || 'direct'; }
+  return s.slice(0, 60);
+})();
 // After joining: links to the test versions, only while they're switched on in Supabase (table test_links).
 const safe = (u, hosts) => { try { const x = new URL(u); return x.protocol === 'https:' && hosts.includes(x.hostname) ? x.href : ''; } catch { return ''; } };
 async function offerTest(box) {
